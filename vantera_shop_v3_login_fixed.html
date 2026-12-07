@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vantera | Shop</title>
+  <style>
+    :root {
+      --blue: #2f79b9;
+      --blue-dark: #205f96;
+      --blue-pale: #eaf4fc;
+      --ink: #263746;
+      --muted: #6d7c88;
+      --line: #e3eaf0;
+      --surface: #ffffff;
+      --page: #f7fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .nav {
+      max-width: 1120px;
+      margin: auto;
+      min-height: 68px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      color: var(--blue-dark);
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+    .navlinks { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+    .navlinks a { color: #526575; }
+    .navlinks a:hover, .navlinks .active { color: var(--blue-dark); }
+    .login {
+      border: 1px solid #b9d5ea;
+      border-radius: 8px;
+      padding: 9px 14px;
+      color: var(--blue-dark) !important;
+    }
+    main { max-width: 1120px; margin: auto; padding: 34px 22px 60px; }
+    .intro {
+      background: var(--blue-pale);
+      border: 1px solid #dcecf8;
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-bottom: 25px;
+    }
+    .eyebrow {
+      color: var(--blue-dark);
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    h1 { margin: 9px 0 8px; font-size: 32px; }
+    .intro p { margin: 0; color: #607383; line-height: 1.55; max-width: 650px; }
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 18px;
+      flex-wrap: wrap;
+    }
+    .search-wrap { flex: 1 1 280px; }
+    input[type="search"] {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid #d8e2e9;
+      border-radius: 9px;
+      background: white;
+      font-size: 14px;
+      outline: none;
+    }
+    input[type="search"]:focus { border-color: #83b8df; }
+    .cart {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 17px;
+      color: white;
+      background: var(--blue);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .categories {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 0 0 25px;
+    }
+    .category {
+      background: white;
+      border: 1px solid #dce5eb;
+      border-radius: 20px;
+      padding: 9px 14px;
+      color: #536675;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .category.selected, .category:hover {
+      background: var(--blue-pale);
+      border-color: #a9cde7;
+      color: var(--blue-dark);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h2 { font-size: 21px; margin: 0; }
+    .section-head span { font-size: 13px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+    }
+    .product {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      min-width: 0;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .product:hover { transform: translateY(-2px); box-shadow: 0 5px 16px #26374612; }
+    .product-image {
+      height: 155px;
+      background: #edf3f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8495a2;
+      font-size: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+    .product-info { padding: 14px; }
+    .tag { color: var(--blue-dark); font-size: 11px; font-weight: 700; }
+    .product h3 { font-size: 15px; margin: 7px 0 6px; line-height: 1.35; }
+    .description { color: var(--muted); font-size: 12px; line-height: 1.4; min-height: 34px; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 13px; }
+    .price { color: #244f70; font-size: 16px; font-weight: 800; }
+    .add {
+      background: #edf5fb;
+      color: var(--blue-dark);
+      border: 1px solid #cfe3f2;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add:hover { background: #dceefa; }
+    .empty {
+      display: none;
+      padding: 35px 15px;
+      text-align: center;
+      color: var(--muted);
+      background: white;
+      border: 1px dashed #cad8e2;
+      border-radius: 12px;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      text-align: center;
+      padding: 22px;
+      color: #81909b;
+      background: white;
+      font-size: 12px;
+    }
+    @media (max-width: 850px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .navlinks { gap: 12px; }
+    }
+    @media (max-width: 560px) {
+      .nav { align-items: flex-start; padding-top: 16px; padding-bottom: 14px; flex-direction: column; }
+      .navlinks { width: 100%; flex-wrap: wrap; gap: 13px; font-size: 13px; }
+      main { padding: 24px 15px 45px; }
+      .intro { padding: 22px 20px; }
+      h1 { font-size: 27px; }
+      .grid { gap: 11px; }
+      .product-image { height: 125px; }
+      .product-info { padding: 11px; }
+      .price-row { align-items: flex-start; flex-direction: column; }
+    }
+  
+/* Shared Vantera account interface */
+.account-overlay{display:none;position:fixed;inset:0;background:rgba(18,38,58,.48);z-index:9999;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.account-overlay.open{display:flex}
+.account-card{width:min(440px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;border:1px solid #dce7f1;border-radius:16px;padding:26px;box-shadow:0 18px 55px rgba(20,55,85,.2);color:#243746}
+.account-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.account-brand{font-weight:800;letter-spacing:1.3px;color:#183b5b;font-size:16px}
+.account-brand span{color:#2477c8}
+.account-close{border:0;background:#f0f5fa;border-radius:8px;padding:7px 11px;cursor:pointer;font-size:18px;color:#526575}
+.account-tabs{display:flex;gap:6px;background:#f0f5fa;padding:5px;border-radius:9px;margin-bottom:22px}
+.account-tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:7px;color:#607487;font-weight:700;cursor:pointer}
+.account-tabs button.active{background:white;color:#183b5b;box-shadow:0 1px 5px #dce5ed}
+.account-view h2{font-size:24px;margin:0 0 7px;color:#183b5b}
+.account-view .account-sub{font-size:13px;line-height:1.5;color:#66788a;margin:0 0 18px}
+.account-view label{display:block;font-size:13px;font-weight:700;color:#344e63;margin:13px 0 6px}
+.account-view input,.account-view select{width:100%;padding:12px 13px;border:1px solid #cfdae5;border-radius:8px;font-size:14px;background:#fff;color:#263b4d}
+.account-view input:focus,.account-view select:focus{outline:2px solid #b8dcff;border-color:#2477c8}
+.account-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:13px 0 18px;font-size:12px}
+.account-row a,.account-switch a{color:#2477c8;text-decoration:none;font-weight:700}
+.account-check{display:flex!important;align-items:center;gap:7px;font-weight:400!important;margin:0!important;color:#627487!important}
+.account-check input{width:auto!important}
+.account-submit{width:100%;border:0;border-radius:8px;padding:13px;background:#2477c8;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.account-submit:hover{background:#1767b4}
+.account-switch{text-align:center;color:#718294;font-size:12px;margin:17px 0 0}
+.account-notice{display:none;margin-top:13px;padding:11px 12px;border-radius:8px;background:#fff7e8;color:#805b17;font-size:12px;line-height:1.5}
+.account-notice.show{display:block}
+.account-foot{font-size:10px;line-height:1.5;color:#8a99a7;margin:16px 0 0}
+.account-hidden{display:none}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="index.html">VANTERA</a>
+      <div class="navlinks">
+        <a href="index.html">Home</a>
+        <a class="active" href="shop.html">Shop</a>
+        <a href="#" onclick="demoNotice('Categories'); return false;">Categories</a>
+        <a href="#" onclick="demoNotice('About Us'); return false;">About Us</a>
+        <a href="#" onclick="demoNotice('Contact'); return false;">Contact</a>
+        <a class="login" href="#" onclick="openAccount(); return false;">Log In</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow">V-Store by Vantera</div>
+      <h1>Find something worth keeping.</h1>
+      <p>Browse model kits, toys, collectibles and everyday items from sellers in Cebu. This is an early shop layout sample; the products below are examples only.</p>
+    </section>
+
+    <div class="tools">
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Search products..." aria-label="Search products">
+      </div>
+      <button class="cart" onclick="demoNotice('Your cart')">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+
+    <div class="categories" aria-label="Product categories">
+      <button class="category selected" data-category="All">All Items</button>
+      <button class="category" data-category="Model Kits">Model Kits</button>
+      <button class="category" data-category="Toys">Toys</button>
+      <button class="category" data-category="Collectibles">Collectibles</button>
+      <button class="category" data-category="Accessories">Accessories</button>
+    </div>
+
+    <div class="section-head">
+      <h2>Featured products</h2>
+      <span id="result-count">8 sample items</span>
+    </div>
+
+    <section class="grid" id="products">
+      <article class="product" data-category="Model Kits" data-name="1/144 Mobile Suit Model Kit">
+        <div class="product-image">Product image placeholder</div>
+        <div class="product-info"><div class="tag">MODEL KITS</div><h3>1/144 Mobile Suit Model Kit</h3><div class="description">A sample entry for an entry-level model kit.</div><div class="price-row"><span class="price">₱350</span><button class="add">Add</button></div></div>
+      </article>
+      <article class="product" data-category="Model Kits" data-name="Mecha Display Model">
+        <div class="product-image">Product image placeholder</div>
+        <div class="product-info"><div class="tag">MODEL KITS</div><h3>Mecha Display Model</h3><div class="description">A sample listing for hobby and display kits.</div><div class="price-row"><span class="price">₱520</span><button class="add">Add</button></div></div>
+      </article>
+      <article class="product" data-category="Toys" data-name="Mini Robot Figure">
+        <div class="product-image">Product image placeholder</div>
+        <div class="product-info"><div class="tag">TOYS</div><h3>Mini Robot Figure</h3><div class="description">A small collectible-style toy example.</div><div class="price-row"><span class="price">₱180</span><button class="add">Add</button></div></div>
+      </article>
+      <article class="product" data-category="Collectibles" data-name="Character Keychain">
+        <div class="product-image">Product image placeholder</div>
+        <div class="product-info"><div class="tag">COLLECTIBLES</div><h3>Character Keychain</h3><div class="description">A simple sample item for collectors.</div><div class="price-row"><span class="price">₱75</span><button class="add">Add</button></div></div>
+      </article>
+      <article class="product" data-category="Accessories" data-name="Desk Phone Stand">
+        <div class="product-image">Product image placeholder</div>
+        <div class="product-info"><div class="tag">ACCESSORIES</div><h3>Desk Phone Stand</h3><div class="description">An everyday accessory listing example.</div><div class="price-row"><span class="price">₱99</span><button class="add">Add</button></div></div>
+      </article>
+      <article class="product" data-category="Toys" data-name="Building Block Set">
+        <div class="product-image">Product image placeholder</div>
+        <div class="product-info"><div class="tag">TOYS</div><h3>Building Block Set</h3><div class="description">A sample toy listing with a short description.</div><div class="price-row"><span class="price">₱240</span><button class="add">Add</button></div></div>
+      </article>
+      <article class="product" data-category="Collectibles" data-name="Display Figure">
+        <div class="product-image">Product image placeholder</div>
+        <div class="product-info"><div class="tag">COLLECTIBLES</div><h3>Display Figure</h3><div class="description">A placeholder for figures and collectibles.</div><div class="price-row"><span class="price">₱450</span><button class="add">Add</button></div></div>
+      </article>
+      <article class="product" data-category="Accessories" data-name="Utility Pouch">
+        <div class="product-image">Product image placeholder</div>
+        <div class="product-info"><div class="tag">ACCESSORIES</div><h3>Utility Pouch</h3><div class="description">A sample listing for useful daily items.</div><div class="price-row"><span class="price">₱120</span><button class="add">Add</button></div></div>
+      </article>
+    </section>
+    <div class="empty" id="empty">No matching products. Try another search or category.</div>
+  </main>
+
+  <footer>VANTERA · Cebu-first marketplace concept · Sample shop page</footer>
+
+  
+<div class="account-overlay" id="vanteraAccount" onclick="if(event.target===this)closeAccount()">
+ <section class="account-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+  <div class="account-top">
+   <div class="account-brand">VAN<span>TERA</span></div>
+   <button class="account-close" type="button" aria-label="Close" onclick="closeAccount()">×</button>
+  </div>
+  <div class="account-tabs" id="accountTabs">
+   <button type="button" id="accountLoginTab" class="active" onclick="showAccountView('login')">Log In</button>
+   <button type="button" id="accountRegisterTab" onclick="showAccountView('register')">Create Account</button>
+  </div>
+  <form class="account-view" id="accountLogin">
+   <h2 id="accountTitle">Welcome back</h2>
+   <p class="account-sub">Log in to shop, view your orders, or manage your seller account.</p>
+   <label for="accountLoginEmail">Email address</label>
+   <input id="accountLoginEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+   <label for="accountLoginPassword">Password</label>
+   <input id="accountLoginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+   <div class="account-row">
+    <label class="account-check"><input type="checkbox"> Remember me</label>
+    <a href="#" onclick="showAccountView('reset');return false">Forgot password?</a>
+   </div>
+   <button class="account-submit" type="submit">Log In</button>
+   <p class="account-switch">New to Vantera? <a href="#" onclick="showAccountView('register');return false">Create an account</a></p>
+  </form>
+  <form class="account-view account-hidden" id="accountRegister">
+   <h2>Create your account</h2>
+   <p class="account-sub">One Vantera account for customers and sellers.</p>
+   <label for="accountName">Full name</label>
+   <input id="accountName" type="text" placeholder="Your full name" autocomplete="name" required>
+   <label for="accountRegisterEmail">Email address</label>
+   <input id="accountRegisterEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+   <label for="accountType">Account type</label>
+   <select id="accountType" required><option value="customer">Customer</option><option value="seller">Seller</option></select>
+   <label for="accountRegisterPassword">Create password</label>
+   <input id="accountRegisterPassword" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+   <label for="accountConfirmPassword">Confirm password</label>
+   <input id="accountConfirmPassword" type="password" placeholder="Enter password again" minlength="8" autocomplete="new-password" required>
+   <div class="account-row"><label class="account-check"><input id="accountTerms" type="checkbox" required> I agree to the account terms.</label></div>
+   <button class="account-submit" type="submit">Create Account</button>
+   <p class="account-switch">Already registered? <a href="#" onclick="showAccountView('login');return false">Log in</a></p>
+  </form>
+  <form class="account-view account-hidden" id="accountReset">
+   <h2>Reset password</h2>
+   <p class="account-sub">Enter your email address. Password-reset email will be available when the secure account system is connected.</p>
+   <label for="accountResetEmail">Email address</label>
+   <input id="accountResetEmail" type="email" placeholder="you@example.com" required>
+   <button class="account-submit" type="submit">Request Reset Link</button>
+   <p class="account-switch"><a href="#" onclick="showAccountView('login');return false">Back to Log In</a></p>
+  </form>
+  <div class="account-notice" id="accountNotice" role="status"></div>
+  <p class="account-foot">Prototype only: account creation, sign-in, and password reset are not connected. Do not enter a real password. A secure backend is required before real accounts can be used.</p>
+ </section>
+</div>
+<script>
+let activeCategory = 'All';
+    let cartCount = 0;
+    const products = [...document.querySelectorAll('.product')];
+    const search = document.getElementById('search');
+
+    function filterProducts() {
+      const term = search.value.trim().toLowerCase();
+      let visible = 0;
+      products.forEach(product => {
+        const matchesCategory = activeCategory === 'All' || product.dataset.category === activeCategory;
+        const matchesSearch = product.dataset.name.toLowerCase().includes(term);
+        const show = matchesCategory && matchesSearch;
+        product.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      document.getElementById('result-count').textContent = visible + (visible === 1 ? ' item' : ' items');
+      document.getElementById('empty').style.display = visible ? 'none' : 'block';
+    }
+
+    document.querySelectorAll('.category').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.category').forEach(item => item.classList.remove('selected'));
+        button.classList.add('selected');
+        activeCategory = button.dataset.category;
+        filterProducts();
+      });
+    });
+
+    search.addEventListener('input', filterProducts);
+
+    document.querySelectorAll('.add').forEach(button => {
+      button.addEventListener('click', () => {
+        cartCount++;
+        document.getElementById('cart-count').textContent = cartCount;
+        button.textContent = 'Added';
+        setTimeout(() => button.textContent = 'Add', 700);
+      });
+    });
+
+    function demoNotice(feature) {
+      alert(feature + ' is a visual demo only. This feature has not been connected yet.');
+    }
+  
+function openLogin(){openAccount();}
+function openAccount(){document.getElementById('vanteraAccount').classList.add('open');showAccountView('login');}
+function closeAccount(){document.getElementById('vanteraAccount').classList.remove('open');}
+function showAccountView(view){
+ const views=['login','register','reset'];
+ views.forEach(v=>document.getElementById('account'+v[0].toUpperCase()+v.slice(1)).classList.toggle('account-hidden',v!==view));
+ document.getElementById('accountTabs').style.display=view==='reset'?'none':'flex';
+ document.getElementById('accountLoginTab').classList.toggle('active',view==='login');
+ document.getElementById('accountRegisterTab').classList.toggle('active',view==='register');
+ document.getElementById('accountNotice').classList.remove('show');
+}
+function accountMessage(message){const n=document.getElementById('accountNotice');n.textContent=message;n.classList.add('show');}
+document.getElementById('accountLogin').addEventListener('submit',e=>{e.preventDefault();accountMessage('Demo only: secure sign-in has not been connected. No password was saved.');});
+document.getElementById('accountRegister').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(document.getElementById('accountRegisterPassword').value!==document.getElementById('accountConfirmPassword').value){accountMessage('The passwords do not match. Please check them.');return;}
+ accountMessage('Demo only: account creation is not connected yet. No account details were saved.');
+});
+document.getElementById('accountReset').addEventListener('submit',e=>{e.preventDefault();accountMessage('Password reset is not connected yet. A secure backend and email service are required.');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAccount();});
+</script>
+</body>
+</html>
